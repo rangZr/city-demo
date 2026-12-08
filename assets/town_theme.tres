@@ -1,0 +1,153 @@
+[gd_resource type="Theme" load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/town_ui.ttc" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="dark"]
+bg_color = Color(0.1451, 0.1686, 0.1922, 1.0000)
+border_color = Color(0.6510, 0.5490, 0.3373, 1.0000)
+border_width_left = 1
+content_margin_left = 12.0
+border_width_top = 1
+content_margin_top = 12.0
+border_width_right = 1
+content_margin_right = 12.0
+border_width_bottom = 1
+content_margin_bottom = 12.0
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+shadow_color = Color(0.08, 0.06, 0.04, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.9451, 0.8706, 0.7059, 1.0000)
+border_color = Color(0.6588, 0.5137, 0.2863, 1.0000)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0.08, 0.06, 0.04, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="inset"]
+bg_color = Color(0.8824, 0.7882, 0.6078, 1.0000)
+border_color = Color(0.7725, 0.6392, 0.4157, 1.0000)
+border_width_left = 1
+content_margin_left = 12.0
+border_width_top = 1
+content_margin_top = 12.0
+border_width_right = 1
+content_margin_right = 12.0
+border_width_bottom = 1
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="purple"]
+bg_color = Color(0.3137, 0.2510, 0.3922, 1.0000)
+border_color = Color(0.7804, 0.6314, 0.3569, 1.0000)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.4039, 0.3176, 0.4745, 1.0000)
+border_color = Color(0.9059, 0.7922, 0.5098, 1.0000)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.2353, 0.1961, 0.3176, 1.0000)
+border_color = Color(0.9059, 0.7922, 0.5098, 1.0000)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+bg_color = Color(0.6667, 0.6275, 0.5451, 1.0000)
+border_color = Color(0.7255, 0.6353, 0.4941, 1.0000)
+border_width_left = 1
+content_margin_left = 12.0
+border_width_top = 1
+content_margin_top = 12.0
+border_width_right = 1
+content_margin_right = 12.0
+border_width_bottom = 1
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="transparent"]
+bg_color = Color(0.0000, 0.0000, 0.0000, 0.0000)
+border_color = Color(0.6510, 0.5490, 0.3373, 0.4000)
+border_width_left = 1
+content_margin_left = 12.0
+border_width_top = 1
+content_margin_top = 12.0
+border_width_right = 1
+content_margin_right = 12.0
+border_width_bottom = 1
+content_margin_bottom = 12.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 20
+Label/colors/font_color = Color(0.22, 0.18, 0.14, 1)
+Button/colors/font_color = Color(0.98, 0.91, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.97, 0.86, 1)
+Button/colors/font_disabled_color = Color(0.37, 0.34, 0.29, 1)
+Button/font_sizes/font_size = 20
+Panel/styles/panel = SubResource("dark")
+PanelContainer/styles/panel = SubResource("paper")
+Button/styles/normal = SubResource("purple")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/focus = SubResource("hover")
+Button/styles/disabled = SubResource("disabled")

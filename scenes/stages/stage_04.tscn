@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/town.tscn" id="town"]
+
+[node name="TownStage4" instance=ExtResource("town")]
+stage_on_start = 4
+
+[node name="Manor" parent="Buildings" index="0"]
+level = 4
+
+[node name="Library" parent="Buildings" index="1"]
+level = 4
+
+[node name="Embassy" parent="Buildings" index="2"]
+level = 4
+
+[node name="Guild" parent="Buildings" index="3"]
+level = 4
+
+[node name="Tavern" parent="Buildings" index="4"]
+level = 4
+
+[node name="Church" parent="Buildings" index="5"]
+level = 4
+
+[node name="Market" parent="Buildings" index="6"]
+level = 4
+
+[node name="Gate" parent="Buildings" index="7"]
+level = 4
+
+[node name="Dungeon" parent="Buildings" index="8"]
+level = 1
+
+[node name="BoundaryLevel1" parent="Environment" index="4"]
+visible = false
+
+[node name="BoundaryLevel2" parent="Environment" index="5"]
+visible = false
+
+[node name="BoundaryLevel3" parent="Environment" index="6"]
+visible = false
+
+[node name="BoundaryLevel4" parent="Environment" index="7"]
+visible = true
+
+[node name="StoneRoads" parent="Environment" index="2"]
+visible = true
+
+[node name="TownGardens" parent="Environment" index="9"]
+visible = true
+
+[node name="TownDecorations" parent="Environment" index="10"]
+visible = true
+
+[editable path="Environment"]

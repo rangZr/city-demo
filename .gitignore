@@ -1,0 +1,16 @@
+﻿# Godot 4 cache and editor state
+.godot/
+/android/
+
+# Generated verification output (screenshots / logs / JSON reports)
+artifacts/
+
+# Editor-only plugin that this project does not enable
+addons/godot-git-plugin/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

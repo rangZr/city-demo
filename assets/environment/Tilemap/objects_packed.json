@@ -1,0 +1,434 @@
+{
+  "pine_tall": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      2,
+      2,
+      128,
+      192
+    ]
+  },
+  "pine_small": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      694,
+      2,
+      96,
+      144
+    ]
+  },
+  "broadleaf_tall": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      430,
+      2,
+      144,
+      176
+    ]
+  },
+  "broadleaf_small": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      578,
+      2,
+      112,
+      144
+    ]
+  },
+  "broadleaf_dark": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      134,
+      2,
+      144,
+      176
+    ]
+  },
+  "broadleaf_gold": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      282,
+      2,
+      144,
+      176
+    ]
+  },
+  "bush_round": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      902,
+      446,
+      64,
+      64
+    ]
+  },
+  "bush_wide": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      134,
+      446,
+      96,
+      64
+    ]
+  },
+  "rock_single": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      2,
+      514,
+      64,
+      64
+    ]
+  },
+  "rock_cluster": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      434,
+      446,
+      96,
+      64
+    ]
+  },
+  "rocks_large": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      906,
+      198,
+      112,
+      96
+    ]
+  },
+  "rock_grass": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      314,
+      514,
+      64,
+      48
+    ]
+  },
+  "hedge_horizontal": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      2,
+      446,
+      128,
+      64
+    ]
+  },
+  "hedge_vertical": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      106,
+      198,
+      64,
+      128
+    ]
+  },
+  "bush_flowering": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      818,
+      446,
+      80,
+      64
+    ]
+  },
+  "grass_flowers": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      246,
+      514,
+      64,
+      48
+    ]
+  },
+  "lamp_iron": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      894,
+      2,
+      64,
+      144
+    ]
+  },
+  "torch_post": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      490,
+      198,
+      48,
+      112
+    ]
+  },
+  "planter_green": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      122,
+      514,
+      48,
+      64
+    ]
+  },
+  "planter_flowers": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      70,
+      514,
+      48,
+      64
+    ]
+  },
+  "barrel": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      382,
+      514,
+      48,
+      48
+    ]
+  },
+  "crate": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      434,
+      514,
+      48,
+      48
+    ]
+  },
+  "crates_stack": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      798,
+      346,
+      64,
+      72
+    ]
+  },
+  "barrels_stack": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      734,
+      446,
+      80,
+      64
+    ]
+  },
+  "logs_stack": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      234,
+      446,
+      96,
+      64
+    ]
+  },
+  "planks_stack": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      334,
+      446,
+      96,
+      64
+    ]
+  },
+  "stone_materials": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      534,
+      446,
+      96,
+      64
+    ]
+  },
+  "cart_stones": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      234,
+      346,
+      112,
+      88
+    ]
+  },
+  "cart_empty": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      118,
+      346,
+      112,
+      88
+    ]
+  },
+  "workbench": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      634,
+      446,
+      96,
+      64
+    ]
+  },
+  "survey_stake": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      210,
+      514,
+      32,
+      64
+    ]
+  },
+  "fountain": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      226,
+      198,
+      144,
+      112
+    ]
+  },
+  "fence_low_horizontal": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      866,
+      346,
+      128,
+      64
+    ]
+  },
+  "fence_low_vertical": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      174,
+      198,
+      48,
+      128
+    ]
+  },
+  "fence_low_corner": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      674,
+      198,
+      112,
+      96
+    ]
+  },
+  "fence_low_post": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      174,
+      514,
+      32,
+      64
+    ]
+  },
+  "palisade_horizontal": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      402,
+      346,
+      128,
+      80
+    ]
+  },
+  "palisade_vertical": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      962,
+      2,
+      48,
+      144
+    ]
+  },
+  "palisade_corner": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      374,
+      198,
+      112,
+      112
+    ]
+  },
+  "palisade_opening": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      790,
+      198,
+      112,
+      96
+    ]
+  },
+  "wall_stone_horizontal": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      666,
+      346,
+      128,
+      80
+    ]
+  },
+  "wall_stone_vertical": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      54,
+      198,
+      48,
+      144
+    ]
+  },
+  "wall_stone_corner": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      2,
+      346,
+      112,
+      96
+    ]
+  },
+  "wall_stone_post": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      350,
+      346,
+      48,
+      88
+    ]
+  },
+  "wall_luxury_horizontal": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      534,
+      346,
+      128,
+      80
+    ]
+  },
+  "wall_luxury_vertical": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      2,
+      198,
+      48,
+      144
+    ]
+  },
+  "wall_construction": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      542,
+      198,
+      128,
+      96
+    ]
+  },
+  "scaffold": {
+    "path": "Tilemap/objects_packed.png",
+    "rect": [
+      794,
+      2,
+      96,
+      144
+    ]
+  }
+}

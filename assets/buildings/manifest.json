@@ -1,0 +1,354 @@
+{
+  "guild_1": {
+    "size": [
+      378,
+      326
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      0,
+      0
+    ]
+  },
+  "manor_1": {
+    "size": [
+      447,
+      379
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      0,
+      1
+    ]
+  },
+  "library_1": {
+    "size": [
+      392,
+      364
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      0,
+      2
+    ]
+  },
+  "market_1": {
+    "size": [
+      444,
+      356
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      0,
+      3
+    ]
+  },
+  "guild_2": {
+    "size": [
+      493,
+      393
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      1,
+      0
+    ]
+  },
+  "manor_2": {
+    "size": [
+      522,
+      431
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      1,
+      1
+    ]
+  },
+  "library_2": {
+    "size": [
+      496,
+      412
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      1,
+      2
+    ]
+  },
+  "market_2": {
+    "size": [
+      534,
+      384
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      1,
+      3
+    ]
+  },
+  "guild_3": {
+    "size": [
+      546,
+      424
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      2,
+      0
+    ]
+  },
+  "manor_3": {
+    "size": [
+      562,
+      460
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      2,
+      1
+    ]
+  },
+  "library_3": {
+    "size": [
+      557,
+      460
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      2,
+      2
+    ]
+  },
+  "market_3": {
+    "size": [
+      558,
+      419
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      2,
+      3
+    ]
+  },
+  "guild_4": {
+    "size": [
+      583,
+      460
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      3,
+      0
+    ]
+  },
+  "manor_4": {
+    "size": [
+      547,
+      460
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      3,
+      1
+    ]
+  },
+  "library_4": {
+    "size": [
+      618,
+      460
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      3,
+      2
+    ]
+  },
+  "market_4": {
+    "size": [
+      640,
+      395
+    ],
+    "source": "exec-14b1cab4-b737-419e-bdca-8d315b62142d.png",
+    "cell": [
+      3,
+      3
+    ]
+  },
+  "embassy_1": {
+    "size": [
+      439,
+      388
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      0,
+      0
+    ]
+  },
+  "tavern_1": {
+    "size": [
+      493,
+      409
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      0,
+      1
+    ]
+  },
+  "church_1": {
+    "size": [
+      582,
+      431
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      0,
+      2
+    ]
+  },
+  "gate_1": {
+    "size": [
+      584,
+      344
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      0,
+      3
+    ]
+  },
+  "embassy_2": {
+    "size": [
+      466,
+      423
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      1,
+      0
+    ]
+  },
+  "tavern_2": {
+    "size": [
+      520,
+      425
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      1,
+      1
+    ]
+  },
+  "church_2": {
+    "size": [
+      542,
+      460
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      1,
+      2
+    ]
+  },
+  "gate_2": {
+    "size": [
+      622,
+      401
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      1,
+      3
+    ]
+  },
+  "embassy_3": {
+    "size": [
+      558,
+      430
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      2,
+      0
+    ]
+  },
+  "tavern_3": {
+    "size": [
+      549,
+      422
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      2,
+      1
+    ]
+  },
+  "church_3": {
+    "size": [
+      497,
+      460
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      2,
+      2
+    ]
+  },
+  "gate_3": {
+    "size": [
+      619,
+      400
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      2,
+      3
+    ]
+  },
+  "embassy_4": {
+    "size": [
+      531,
+      460
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      3,
+      0
+    ]
+  },
+  "tavern_4": {
+    "size": [
+      617,
+      424
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      3,
+      1
+    ]
+  },
+  "church_4": {
+    "size": [
+      517,
+      460
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      3,
+      2
+    ]
+  },
+  "gate_4": {
+    "size": [
+      611,
+      460
+    ],
+    "source": "exec-e7239364-2583-4c3c-8828-f95ae8031005.png",
+    "cell": [
+      3,
+      3
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/town.gd" id="script"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment.tscn" id="environment"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/town_hud.tscn" id="ui"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/guild.tscn" id="guild"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/manor.tscn" id="manor"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/library.tscn" id="library"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/market.tscn" id="market"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/embassy.tscn" id="embassy"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/tavern.tscn" id="tavern"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/church.tscn" id="church"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/gate.tscn" id="gate"]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/dungeon.tscn" id="dungeon"]
+
+[node name="Town" type="Node2D"]
+script = ExtResource("script")
+
+
+[node name="Environment" parent="." instance=ExtResource("environment")]
+
+
+[node name="Buildings" type="Node2D" parent="."]
+z_index = 3
+y_sort_enabled = true
+
+
+[node name="Manor" parent="Buildings" instance=ExtResource("manor")]
+position = Vector2(800,330)
+level = 2
+
+
+[node name="Library" parent="Buildings" instance=ExtResource("library")]
+position = Vector2(345,425)
+level = 1
+
+
+[node name="Embassy" parent="Buildings" instance=ExtResource("embassy")]
+position = Vector2(1255,322)
+level = 0
+
+
+[node name="Guild" parent="Buildings" instance=ExtResource("guild")]
+position = Vector2(800,608)
+level = 2
+
+
+[node name="Tavern" parent="Buildings" instance=ExtResource("tavern")]
+position = Vector2(1260,548)
+level = 0
+
+
+[node name="Church" parent="Buildings" instance=ExtResource("church")]
+position = Vector2(330,736)
+level = 0
+
+
+[node name="Market" parent="Buildings" instance=ExtResource("market")]
+position = Vector2(1260,750)
+level = 1
+
+
+[node name="Gate" parent="Buildings" instance=ExtResource("gate")]
+position = Vector2(800,836)
+level = 2
+
+
+[node name="Dungeon" parent="Buildings" instance=ExtResource("dungeon")]
+position = Vector2(800,978)
+level = 1
+
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+
+[node name="HUD" parent="Interface" instance=ExtResource("ui")]
+
+
+[node name="ToastTimer" type="Timer" parent="."]
+wait_time = 3.5
+one_shot = true
+

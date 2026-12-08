@@ -1,0 +1,157 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/building.gd" id="script"]
+
+[ext_resource type="Theme" path="res://assets/town_theme.tres" id="theme"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/Sprites/props/survey_stake.png" id="stake"]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/guild_1.png" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/guild_2.png" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/guild_3.png" id="3"]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/guild_4.png" id="4"]
+
+[sub_resource type="RectangleShape2D" id="hit"]
+size = Vector2(326.6, 235.2)
+
+[node name="Guild" type="Node2D"]
+script = ExtResource("script")
+building_id = "guild"
+level = 2
+texture_filter = 2
+
+
+[node name="Selection" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-177.5, -22, -162.5, -42, 162.5, -42, 177.5, -22, 162.5, 7, -162.5, 7)
+color = Color(1, 0.82, 0.35, 0.32)
+
+
+[node name="Level1" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1")
+offset = Vector2(0, -163.0)
+scale = Vector2(0.6613496932515337,0.6613496932515337)
+
+
+[node name="Level2" type="Sprite2D" parent="."]
+visible = true
+texture = ExtResource("2")
+offset = Vector2(0, -196.5)
+scale = Vector2(0.6127226463104325,0.6127226463104325)
+
+
+[node name="Level3" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3")
+offset = Vector2(0, -212.0)
+scale = Vector2(0.6176739926739927,0.6176739926739927)
+
+
+[node name="Level4" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4")
+offset = Vector2(0, -230.0)
+scale = Vector2(0.6086956521739131,0.6086956521739131)
+
+
+[node name="ConstructionLot" type="Node2D" parent="."]
+visible = false
+
+
+[node name="Plot" type="Polygon2D" parent="ConstructionLot"]
+polygon = PackedVector2Array(-142.0, -154.0, 142.0, -154.0, 142.0, 0, -142.0, 0)
+color = Color(0.22,0.27,0.12,0.12)
+
+
+[node name="Outline" type="Line2D" parent="ConstructionLot"]
+points = PackedVector2Array(-142.0, -154.0, 142.0, -154.0, 142.0, 0, -142.0, 0, -142.0, -154.0)
+width = 2.0
+default_color = Color(0.89,0.8,0.54,0.8)
+
+
+[node name="Stake0" type="Sprite2D" parent="ConstructionLot"]
+position = Vector2(-142.0,-166.0)
+texture = ExtResource("stake")
+scale = Vector2(0.18,0.28)
+
+
+[node name="Stake1" type="Sprite2D" parent="ConstructionLot"]
+position = Vector2(142.0,-166.0)
+texture = ExtResource("stake")
+scale = Vector2(0.18,0.28)
+
+
+[node name="Stake2" type="Sprite2D" parent="ConstructionLot"]
+position = Vector2(-142.0,-12)
+texture = ExtResource("stake")
+scale = Vector2(0.18,0.28)
+
+
+[node name="Stake3" type="Sprite2D" parent="ConstructionLot"]
+position = Vector2(142.0,-12)
+texture = ExtResource("stake")
+scale = Vector2(0.18,0.28)
+
+
+[node name="Plus" type="Label" parent="ConstructionLot"]
+offset_left = -30.0
+offset_top = -130.9
+offset_right = 30.0
+offset_bottom = -76.9
+mouse_filter = 2
+text = "＋"
+theme_override_font_sizes/font_size = 38
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.91, 0.67, 0.9)
+horizontal_alignment = 1
+
+
+[node name="BuildHint" type="Label" parent="ConstructionLot"]
+offset_left = -90.0
+offset_top = -73.92
+offset_right = 90.0
+offset_bottom = -41.92
+mouse_filter = 2
+text = "点击建造"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.91, 0.67, 1)
+horizontal_alignment = 1
+
+
+[node name="HitArea" type="Area2D" parent="."]
+input_pickable = true
+collision_layer = 1
+collision_mask = 0
+
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+position = Vector2(0,-117.6)
+shape = SubResource("hit")
+
+
+[node name="Nameplate" type="Panel" parent="."]
+offset_left = -149.1
+offset_top = 9.0
+offset_right = 149.1
+offset_bottom = 40.0
+theme = ExtResource("theme")
+mouse_filter = 2
+
+
+[node name="Text" type="Label" parent="Nameplate"]
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 298.2
+offset_bottom = 32.0
+mouse_filter = 2
+text = "冒险者工会"
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.88, 0.68, 1)
+horizontal_alignment = 1
+

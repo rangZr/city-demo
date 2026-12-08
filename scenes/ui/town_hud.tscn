@@ -1,0 +1,3427 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://assets/town_theme.tres" id="theme"]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/guild_2.png" id="guild"]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/builder.png" id="artisan"]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/healer.png" id="p0"]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/smith.png" id="p1"]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/ranger.png" id="p2"]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.9451, 0.8706, 0.7059, 1.0000)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7059, 0.5490, 0.3098, 1.0000)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_size = 20
+shadow_color = Color(0.05,0.035,0.06,0.45)
+
+[sub_resource type="StyleBoxFlat" id="inset"]
+bg_color = Color(0.8980, 0.8078, 0.6431, 1.0000)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7412, 0.6039, 0.4000, 1.0000)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+
+[node name="TopBar" type="Panel" parent="."]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 1576.0
+offset_bottom = 100.0
+
+
+[node name="Crest" type="Label" parent="TopBar"]
+offset_left = 18.0
+offset_top = 2.0
+offset_right = 80.0
+offset_bottom = 76.0
+mouse_filter = 2
+text = "✧"
+theme_override_font_sizes/font_size = 54
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.88, 0.72, 0.4, 1)
+horizontal_alignment = 1
+
+
+[node name="TownName" type="Label" parent="TopBar"]
+offset_left = 94.0
+offset_top = 5.0
+offset_right = 334.0
+offset_bottom = 45.0
+mouse_filter = 2
+text = "暮 星 镇"
+theme_override_font_sizes/font_size = 29
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.92, 0.76, 1)
+
+
+[node name="Subtitle" type="Label" parent="TopBar"]
+offset_left = 96.0
+offset_top = 44.0
+offset_right = 426.0
+offset_bottom = 69.0
+mouse_filter = 2
+text = "M I S T H A V E N   /   城 镇 建 设"
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.68, 0.7, 0.66, 1)
+
+
+[node name="GoldIcon" type="Label" parent="TopBar"]
+offset_left = 555.0
+offset_top = 14.0
+offset_right = 603.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "◆"
+theme_override_font_sizes/font_size = 32
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.91, 0.72, 0.29, 1)
+horizontal_alignment = 1
+
+
+[node name="Gold" type="Label" parent="TopBar"]
+offset_left = 610.0
+offset_top = 8.0
+offset_right = 760.0
+offset_bottom = 44.0
+mouse_filter = 2
+text = "2,400"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.93, 0.78, 1)
+
+
+[node name="GoldCap" type="Label" parent="TopBar"]
+offset_left = 610.0
+offset_top = 44.0
+offset_right = 700.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "金币"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.68, 0.7, 0.66, 1)
+
+
+[node name="RosterCap" type="Label" parent="TopBar"]
+offset_left = 775.0
+offset_top = 14.0
+offset_right = 1015.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "冒险者编制"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.68, 0.7, 0.66, 1)
+
+
+[node name="RosterValue" type="Label" parent="TopBar"]
+offset_left = 775.0
+offset_top = 36.0
+offset_right = 1015.0
+offset_bottom = 70.0
+mouse_filter = 2
+text = "0 / 4"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98, 0.93, 0.78, 1)
+
+
+[node name="Day" type="Label" parent="TopBar"]
+offset_left = 1272.0
+offset_top = 12.0
+offset_right = 1522.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "晴  /  领地第 01 日"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.93, 0.85, 0.63, 1)
+horizontal_alignment = 1
+
+
+[node name="SaveState" type="Label" parent="TopBar"]
+offset_left = 1272.0
+offset_top = 43.0
+offset_right = 1522.0
+offset_bottom = 67.0
+mouse_filter = 2
+text = "●  已保存至本地"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.6, 0.75, 0.63, 1)
+horizontal_alignment = 1
+
+
+[node name="Hint" type="Panel" parent="."]
+offset_left = 28.0
+offset_top = 883.0
+offset_right = 388.0
+offset_bottom = 982.0
+
+
+[node name="HintEyebrow" type="Label" parent="Hint"]
+offset_left = 22.0
+offset_top = 9.0
+offset_right = 347.0
+offset_bottom = 33.0
+mouse_filter = 2
+text = "T O W N   M A N A G E M E N T"
+theme_override_font_sizes/font_size = 11
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+
+
+[node name="HintTitle" type="Label" parent="Hint"]
+offset_left = 22.0
+offset_top = 32.0
+offset_right = 347.0
+offset_bottom = 63.0
+mouse_filter = 2
+text = "让一座小镇，成为传奇。"
+theme_override_font_sizes/font_size = 21
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.97, 0.91, 0.75, 1)
+
+
+[node name="HintText" type="Label" parent="Hint"]
+offset_left = 22.0
+offset_top = 66.0
+offset_right = 347.0
+offset_bottom = 89.0
+mouse_filter = 2
+text = "点击建筑管理  ·  名册里点开冒险者详情"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.72, 0.74, 0.68, 1)
+
+
+[node name="Quest" type="Panel" parent="."]
+offset_left = 1210.0
+offset_top = 891.0
+offset_right = 1572.0
+offset_bottom = 982.0
+
+
+[node name="QuestCaption" type="Label" parent="Quest"]
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 35.0
+mouse_filter = 2
+text = "✧  领主手记"
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.87, 0.72, 0.45, 1)
+
+
+[node name="QuestText" type="Label" parent="Quest"]
+offset_left = 20.0
+offset_top = 41.0
+offset_right = 350.0
+offset_bottom = 74.0
+mouse_filter = 2
+text = "领主府 Lv.2  ·  编制 8 人"
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.89, 0.71, 1)
+
+
+[node name="BottomBar" type="Panel" parent="."]
+offset_left = 24.0
+offset_top = 1014.0
+offset_right = 1576.0
+offset_bottom = 1073.0
+
+
+[node name="StageCaption" type="Label" parent="BottomBar"]
+offset_left = 22.0
+offset_top = 4.0
+offset_right = 148.0
+offset_bottom = 31.0
+mouse_filter = 2
+text = "城 镇 阶 段"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.93, 0.83, 0.61, 1)
+
+
+[node name="StageHint" type="Label" parent="BottomBar"]
+offset_left = 22.0
+offset_top = 29.0
+offset_right = 172.0
+offset_bottom = 51.0
+mouse_filter = 2
+text = "点击速览不同建设阶段"
+theme_override_font_sizes/font_size = 10
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.65, 0.69, 0.65, 1)
+
+
+[node name="Stage1" type="Button" parent="BottomBar"]
+offset_left = 150.0
+offset_top = 9.0
+offset_right = 300.0
+offset_bottom = 50.0
+text = "Ⅰ 营地"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+
+[node name="Stage2" type="Button" parent="BottomBar"]
+offset_left = 308.0
+offset_top = 9.0
+offset_right = 458.0
+offset_bottom = 50.0
+text = "Ⅱ 城镇"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+
+[node name="Stage3" type="Button" parent="BottomBar"]
+offset_left = 466.0
+offset_top = 9.0
+offset_right = 616.0
+offset_bottom = 50.0
+text = "Ⅲ 要塞"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+
+[node name="Stage4" type="Button" parent="BottomBar"]
+offset_left = 624.0
+offset_top = 9.0
+offset_right = 774.0
+offset_bottom = 50.0
+text = "Ⅳ 王城"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+
+[node name="Overview" type="Button" parent="BottomBar"]
+offset_left = 800.0
+offset_top = 9.0
+offset_right = 940.0
+offset_bottom = 50.0
+text = "领地总览"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+
+
+[node name="Night" type="Button" parent="BottomBar"]
+offset_left = 950.0
+offset_top = 9.0
+offset_right = 1100.0
+offset_bottom = 50.0
+text = "夜晚守城"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+
+
+[node name="Roster" type="Button" parent="BottomBar"]
+offset_left = 1110.0
+offset_top = 9.0
+offset_right = 1270.0
+offset_bottom = 50.0
+text = "冒险者管理"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+
+
+[node name="Help" type="Button" parent="BottomBar"]
+offset_left = 1280.0
+offset_top = 9.0
+offset_right = 1340.0
+offset_bottom = 50.0
+text = "?"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+
+
+[node name="Toast" type="Panel" parent="."]
+offset_left = 470.0
+offset_top = 112.0
+offset_right = 1130.0
+offset_bottom = 163.0
+visible = false
+mouse_filter = 2
+
+
+[node name="Text" type="Label" parent="Toast"]
+offset_left = 15.0
+offset_top = 0.0
+offset_right = 645.0
+offset_bottom = 51.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.99, 0.91, 0.68, 1)
+horizontal_alignment = 1
+
+
+[node name="Modal" type="Control" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1600.0
+offset_bottom = 1080.0
+visible = false
+mouse_filter = 0
+
+
+[node name="Dimmer" type="ColorRect" parent="Modal"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1600.0
+offset_bottom = 1080.0
+color = Color(0.07,0.08,0.11,0.65)
+
+
+[node name="Window" type="Panel" parent="Modal"]
+offset_left = 210.0
+offset_top = 168.0
+offset_right = 1390.0
+offset_bottom = 898.0
+theme_override_styles/panel = SubResource("paper")
+
+
+[node name="Flourish" type="Label" parent="Modal/Window"]
+offset_left = 26.0
+offset_top = 10.0
+offset_right = 80.0
+offset_bottom = 78.0
+mouse_filter = 2
+text = "✧"
+theme_override_font_sizes/font_size = 42
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.51,0.36,0.16,1)
+horizontal_alignment = 1
+
+
+[node name="Title" type="Label" parent="Modal/Window"]
+offset_left = 92.0
+offset_top = 15.0
+offset_right = 852.0
+offset_bottom = 59.0
+mouse_filter = 2
+text = "冒险者工会"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="Subtitle" type="Label" parent="Modal/Window"]
+offset_left = 94.0
+offset_top = 60.0
+offset_right = 924.0
+offset_bottom = 85.0
+mouse_filter = 2
+text = "ADVENTURERS GUILD"
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.47,0.4,0.3,1)
+
+
+[node name="Close" type="Button" parent="Modal/Window"]
+offset_left = 1098.0
+offset_top = 24.0
+offset_right = 1151.0
+offset_bottom = 75.0
+text = "×"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 28
+
+
+[node name="OverviewTab" type="Button" parent="Modal/Window"]
+offset_left = 26.0
+offset_top = 99.0
+offset_right = 388.0
+offset_bottom = 145.0
+text = "总览"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="UpgradeTab" type="Button" parent="Modal/Window"]
+offset_left = 402.0
+offset_top = 99.0
+offset_right = 764.0
+offset_bottom = 145.0
+text = "建筑升级"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="FeatureTab" type="Button" parent="Modal/Window"]
+offset_left = 778.0
+offset_top = 99.0
+offset_right = 1140.0
+offset_bottom = 145.0
+text = "冒险者名册"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="Preview" type="Panel" parent="Modal/Window"]
+offset_left = 26.0
+offset_top = 166.0
+offset_right = 379.0
+offset_bottom = 701.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="PreviewEyebrow" type="Label" parent="Modal/Window/Preview"]
+offset_left = 20.0
+offset_top = 13.0
+offset_right = 330.0
+offset_bottom = 38.0
+mouse_filter = 2
+text = "城 镇 建 筑"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.29,1)
+horizontal_alignment = 1
+
+
+[node name="BuildingArt" type="TextureRect" parent="Modal/Window/Preview"]
+offset_left = 22.0
+offset_top = 53.0
+offset_right = 331.0
+offset_bottom = 313.0
+texture = ExtResource("guild")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Level" type="Label" parent="Modal/Window/Preview"]
+offset_left = 16.0
+offset_top = 329.0
+offset_right = 337.0
+offset_bottom = 359.0
+mouse_filter = 2
+text = "Lv.2  /  林间城镇"
+theme_override_font_sizes/font_size = 23
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Description" type="Label" parent="Modal/Window/Preview"]
+offset_left = 22.0
+offset_top = 383.0
+offset_right = 331.0
+offset_bottom = 523.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+autowrap_mode = 2
+
+
+[node name="Content" type="Control" parent="Modal/Window"]
+offset_left = 402.0
+offset_top = 166.0
+offset_right = 1154.0
+offset_bottom = 701.0
+
+
+[node name="OverviewPage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/OverviewPage"]
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 738.0
+offset_bottom = 49.0
+mouse_filter = 2
+text = "在这里，开启新的故事。"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="Body" type="Label" parent="Modal/Window/Content/OverviewPage"]
+offset_left = 8.0
+offset_top = 65.0
+offset_right = 738.0
+offset_bottom = 160.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+autowrap_mode = 2
+
+
+[node name="BenefitCard" type="Panel" parent="Modal/Window/Content/OverviewPage"]
+offset_left = 8.0
+offset_top = 187.0
+offset_right = 736.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Caption" type="Label" parent="Modal/Window/Content/OverviewPage/BenefitCard"]
+offset_left = 23.0
+offset_top = 12.0
+offset_right = 693.0
+offset_bottom = 37.0
+mouse_filter = 2
+text = "当前建筑效果"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Value" type="Label" parent="Modal/Window/Content/OverviewPage/BenefitCard"]
+offset_left = 23.0
+offset_top = 45.0
+offset_right = 693.0
+offset_bottom = 93.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+
+
+[node name="Note" type="Label" parent="Modal/Window/Content/OverviewPage"]
+offset_left = 8.0
+offset_top = 312.0
+offset_right = 736.0
+offset_bottom = 370.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="GoUpgrade" type="Button" parent="Modal/Window/Content/OverviewPage"]
+offset_left = 8.0
+offset_top = 430.0
+offset_right = 736.0
+offset_bottom = 482.0
+text = "扩建这座建筑  →"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+
+
+[node name="UpgradePage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 738.0
+offset_bottom = 46.0
+mouse_filter = 2
+text = "为繁荣，添砖加瓦。"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="Before" type="Panel" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 66.0
+offset_right = 339.0
+offset_bottom = 313.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Caption" type="Label" parent="Modal/Window/Content/UpgradePage/Before"]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 321.0
+offset_bottom = 36.0
+mouse_filter = 2
+text = "升级前建筑"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Art" type="TextureRect" parent="Modal/Window/Content/UpgradePage/Before"]
+offset_left = 20.0
+offset_top = 43.0
+offset_right = 311.0
+offset_bottom = 211.0
+texture = ExtResource("guild")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Level" type="Label" parent="Modal/Window/Content/UpgradePage/Before"]
+offset_left = 10.0
+offset_top = 213.0
+offset_right = 321.0
+offset_bottom = 240.0
+mouse_filter = 2
+text = "Lv.2"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="After" type="Panel" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 405.0
+offset_top = 66.0
+offset_right = 736.0
+offset_bottom = 313.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Caption" type="Label" parent="Modal/Window/Content/UpgradePage/After"]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 321.0
+offset_bottom = 36.0
+mouse_filter = 2
+text = "升级后建筑"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Art" type="TextureRect" parent="Modal/Window/Content/UpgradePage/After"]
+offset_left = 20.0
+offset_top = 43.0
+offset_right = 311.0
+offset_bottom = 211.0
+texture = ExtResource("guild")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Level" type="Label" parent="Modal/Window/Content/UpgradePage/After"]
+offset_left = 10.0
+offset_top = 213.0
+offset_right = 321.0
+offset_bottom = 240.0
+mouse_filter = 2
+text = "Lv.2"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Arrow" type="Label" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 346.0
+offset_top = 154.0
+offset_right = 395.0
+offset_bottom = 214.0
+mouse_filter = 2
+text = "➜"
+theme_override_font_sizes/font_size = 35
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.64,0.43,0.16,1)
+horizontal_alignment = 1
+
+
+[node name="CostHeading" type="Label" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 329.0
+offset_right = 738.0
+offset_bottom = 357.0
+mouse_filter = 2
+text = "所需金币"
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+
+
+[node name="GoldCost" type="Panel" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 369.0
+offset_right = 376.0
+offset_bottom = 434.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Value" type="Label" parent="Modal/Window/Content/UpgradePage/GoldCost"]
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 65.0
+mouse_filter = 2
+text = "◆  350"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Status" type="Label" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 444.0
+offset_right = 738.0
+offset_bottom = 470.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.44,0.38,0.28,1)
+
+
+[node name="Confirm" type="Button" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 8.0
+offset_top = 483.0
+offset_right = 486.0
+offset_bottom = 534.0
+text = "确认升级"
+mouse_default_cursor_shape = 2
+
+
+[node name="Cancel" type="Button" parent="Modal/Window/Content/UpgradePage"]
+offset_left = 502.0
+offset_top = 483.0
+offset_right = 736.0
+offset_bottom = 534.0
+text = "暂时离开"
+mouse_default_cursor_shape = 2
+
+
+[node name="RecruitPage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 738.0
+offset_bottom = 46.0
+mouse_filter = 2
+text = "今日到访的冒险者"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="Capacity" type="Label" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 49.0
+offset_right = 738.0
+offset_bottom = 79.0
+mouse_filter = 2
+text = "今日到访 0 人"
+theme_override_font_sizes/font_size = 17
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Recruit0" type="Panel" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 104.0
+offset_right = 736.0
+offset_bottom = 198.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 104.0
+offset_top = 6.0
+offset_right = 324.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+
+[node name="Role" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 104.0
+offset_top = 40.0
+offset_right = 324.0
+offset_bottom = 66.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.5,0.41,0.28,1)
+
+
+[node name="Info" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 330.0
+offset_top = 24.0
+offset_right = 530.0
+offset_bottom = 70.0
+mouse_filter = 2
+text = "天赋：寻踪     战力 40"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+
+[node name="Detail" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 520.0
+offset_top = 22.0
+offset_right = 598.0
+offset_bottom = 72.0
+text = "详情"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+
+[node name="Hire" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit0"]
+offset_left = 604.0
+offset_top = 22.0
+offset_right = 720.0
+offset_bottom = 72.0
+text = "◆ 100 招募"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Recruit1" type="Panel" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 202.0
+offset_right = 736.0
+offset_bottom = 296.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 104.0
+offset_top = 6.0
+offset_right = 324.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+
+[node name="Role" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 104.0
+offset_top = 40.0
+offset_right = 324.0
+offset_bottom = 66.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.5,0.41,0.28,1)
+
+
+[node name="Info" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 330.0
+offset_top = 24.0
+offset_right = 530.0
+offset_bottom = 70.0
+mouse_filter = 2
+text = "天赋：寻踪     战力 40"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+
+[node name="Detail" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 520.0
+offset_top = 22.0
+offset_right = 598.0
+offset_bottom = 72.0
+text = "详情"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+
+[node name="Hire" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit1"]
+offset_left = 604.0
+offset_top = 22.0
+offset_right = 720.0
+offset_bottom = 72.0
+text = "◆ 100 招募"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Recruit2" type="Panel" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 300.0
+offset_right = 736.0
+offset_bottom = 394.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 104.0
+offset_top = 6.0
+offset_right = 324.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+
+[node name="Role" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 104.0
+offset_top = 40.0
+offset_right = 324.0
+offset_bottom = 66.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.5,0.41,0.28,1)
+
+
+[node name="Info" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 330.0
+offset_top = 24.0
+offset_right = 530.0
+offset_bottom = 70.0
+mouse_filter = 2
+text = "天赋：寻踪     战力 40"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+
+[node name="Detail" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 520.0
+offset_top = 22.0
+offset_right = 598.0
+offset_bottom = 72.0
+text = "详情"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+
+[node name="Hire" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit2"]
+offset_left = 604.0
+offset_top = 22.0
+offset_right = 720.0
+offset_bottom = 72.0
+text = "◆ 100 招募"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Recruit3" type="Panel" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 398.0
+offset_right = 736.0
+offset_bottom = 492.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 104.0
+offset_top = 6.0
+offset_right = 324.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+
+[node name="Role" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 104.0
+offset_top = 40.0
+offset_right = 324.0
+offset_bottom = 66.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.5,0.41,0.28,1)
+
+
+[node name="Info" type="Label" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 330.0
+offset_top = 24.0
+offset_right = 530.0
+offset_bottom = 70.0
+mouse_filter = 2
+text = "天赋：寻踪     战力 40"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+
+[node name="Detail" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 520.0
+offset_top = 22.0
+offset_right = 598.0
+offset_bottom = 72.0
+text = "详情"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+
+[node name="Hire" type="Button" parent="Modal/Window/Content/RecruitPage/Recruit3"]
+offset_left = 604.0
+offset_top = 22.0
+offset_right = 720.0
+offset_bottom = 72.0
+text = "◆ 100 招募"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Note" type="Label" parent="Modal/Window/Content/RecruitPage"]
+offset_left = 8.0
+offset_top = 500.0
+offset_right = 738.0
+offset_bottom = 526.0
+mouse_filter = 2
+text = "点击「详情」查看冒险者的装备与能力。"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="MarketPage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 738.0
+offset_bottom = 46.0
+mouse_filter = 2
+text = "商人 · 第 1 周的货物"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="StockCaption" type="Label" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 52.0
+offset_right = 348.0
+offset_bottom = 78.0
+mouse_filter = 2
+text = "本周货物"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="BagCaption" type="Label" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 52.0
+offset_right = 728.0
+offset_bottom = 78.0
+mouse_filter = 2
+text = "你的行囊"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Stock0" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 84.0
+offset_right = 368.0
+offset_bottom = 160.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Stock0"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Stock0/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Stock0"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "铁剑"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Stock0"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "攻 +6"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Buy" type="Button" parent="Modal/Window/Content/MarketPage/Stock0"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 220"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Stock1" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 164.0
+offset_right = 368.0
+offset_bottom = 240.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Stock1"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Stock1/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Stock1"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "铁剑"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Stock1"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "攻 +6"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Buy" type="Button" parent="Modal/Window/Content/MarketPage/Stock1"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 220"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Stock2" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 244.0
+offset_right = 368.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Stock2"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Stock2/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Stock2"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "铁剑"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Stock2"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "攻 +6"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Buy" type="Button" parent="Modal/Window/Content/MarketPage/Stock2"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 220"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Stock3" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 324.0
+offset_right = 368.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Stock3"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Stock3/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Stock3"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "铁剑"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Stock3"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "攻 +6"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Buy" type="Button" parent="Modal/Window/Content/MarketPage/Stock3"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 220"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Stock4" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 404.0
+offset_right = 368.0
+offset_bottom = 480.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Stock4"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Stock4/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Stock4"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "铁剑"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Stock4"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "攻 +6"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Buy" type="Button" parent="Modal/Window/Content/MarketPage/Stock4"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 220"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Bag0" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 84.0
+offset_right = 748.0
+offset_bottom = 160.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Bag0"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Bag0/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "甲"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Bag0"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "皮甲"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Bag0"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "防 +4"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Sell" type="Button" parent="Modal/Window/Content/MarketPage/Bag0"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 126"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Bag1" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 164.0
+offset_right = 748.0
+offset_bottom = 240.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Bag1"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Bag1/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "甲"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Bag1"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "皮甲"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Bag1"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "防 +4"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Sell" type="Button" parent="Modal/Window/Content/MarketPage/Bag1"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 126"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Bag2" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 244.0
+offset_right = 748.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Bag2"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Bag2/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "甲"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Bag2"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "皮甲"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Bag2"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "防 +4"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Sell" type="Button" parent="Modal/Window/Content/MarketPage/Bag2"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 126"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Bag3" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 324.0
+offset_right = 748.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Bag3"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Bag3/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "甲"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Bag3"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "皮甲"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Bag3"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "防 +4"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Sell" type="Button" parent="Modal/Window/Content/MarketPage/Bag3"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 126"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="Bag4" type="Panel" parent="Modal/Window/Content/MarketPage"]
+offset_left = 388.0
+offset_top = 404.0
+offset_right = 748.0
+offset_bottom = 480.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/Window/Content/MarketPage/Bag4"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 70.0
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/MarketPage/Bag4/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+text = "甲"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="Name" type="Label" parent="Modal/Window/Content/MarketPage/Bag4"]
+offset_left = 80.0
+offset_top = 6.0
+offset_right = 260.0
+offset_bottom = 34.0
+mouse_filter = 2
+text = "皮甲"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/Window/Content/MarketPage/Bag4"]
+offset_left = 80.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "防 +4"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Sell" type="Button" parent="Modal/Window/Content/MarketPage/Bag4"]
+offset_left = 268.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 62.0
+text = "◆ 126"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+
+[node name="BagNote" type="Label" parent="Modal/Window/Content/MarketPage"]
+offset_left = 8.0
+offset_top = 492.0
+offset_right = 738.0
+offset_bottom = 518.0
+mouse_filter = 2
+text = "行囊空空如也。"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="GatePage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 738.0
+offset_bottom = 46.0
+mouse_filter = 2
+text = "城墙防线"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="LevelCaption" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 70.0
+offset_right = 308.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "城墙等级"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="LevelValue" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 94.0
+offset_right = 328.0
+offset_bottom = 138.0
+mouse_filter = 2
+text = "Lv.2"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="DeployCaption" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 156.0
+offset_right = 308.0
+offset_bottom = 180.0
+mouse_filter = 2
+text = "每晚上阵人数"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="DeployValue" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 180.0
+offset_right = 328.0
+offset_bottom = 224.0
+mouse_filter = 2
+text = "8 人"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="DurabilityCaption" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 242.0
+offset_right = 308.0
+offset_bottom = 266.0
+mouse_filter = 2
+text = "城墙耐久"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="DurabilityValue" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 8.0
+offset_top = 266.0
+offset_right = 328.0
+offset_bottom = 310.0
+mouse_filter = 2
+text = "1,200"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="Note" type="Label" parent="Modal/Window/Content/GatePage"]
+offset_left = 380.0
+offset_top = 94.0
+offset_right = 740.0
+offset_bottom = 244.0
+mouse_filter = 2
+text = "城墙决定每晚上阵的冒险者人数（0-4 级：4 / 6 / 8 / 10 / 12）。"
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.44,0.38,0.28,1)
+
+
+[node name="OpenNight" type="Button" parent="Modal/Window/Content/GatePage"]
+offset_left = 380.0
+offset_top = 270.0
+offset_right = 680.0
+offset_bottom = 326.0
+text = "前往夜晚守城"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+
+
+[node name="ReportPage" type="Control" parent="Modal/Window/Content"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 752.0
+offset_bottom = 535.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/Window/Content/ReportPage"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 738.0
+offset_bottom = 53.0
+mouse_filter = 2
+text = "领地纪事"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+
+[node name="Text" type="Label" parent="Modal/Window/Content/ReportPage"]
+offset_left = 8.0
+offset_top = 70.0
+offset_right = 740.0
+offset_bottom = 450.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+autowrap_mode = 2
+
+
+[node name="Back" type="Button" parent="Modal/Window/Content/ReportPage"]
+offset_left = 8.0
+offset_top = 479.0
+offset_right = 736.0
+offset_bottom = 534.0
+text = "返回城镇"
+mouse_default_cursor_shape = 2
+
+
+[node name="PersonWindow" type="Panel" parent="Modal"]
+offset_left = 250.0
+offset_top = 150.0
+offset_right = 1350.0
+offset_bottom = 900.0
+visible = false
+theme_override_styles/panel = SubResource("paper")
+
+
+[node name="Title" type="Label" parent="Modal/PersonWindow"]
+offset_left = 30.0
+offset_top = 14.0
+offset_right = 730.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "艾琳"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="Close" type="Button" parent="Modal/PersonWindow"]
+offset_left = 1018.0
+offset_top = 24.0
+offset_right = 1071.0
+offset_bottom = 75.0
+text = "×"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 28
+
+
+[node name="PortraitFrame" type="Panel" parent="Modal/PersonWindow"]
+offset_left = 28.0
+offset_top = 86.0
+offset_right = 328.0
+offset_bottom = 556.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/PersonWindow"]
+offset_left = 38.0
+offset_top = 96.0
+offset_right = 318.0
+offset_bottom = 536.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/PersonWindow"]
+offset_left = 28.0
+offset_top = 562.0
+offset_right = 328.0
+offset_bottom = 600.0
+mouse_filter = 2
+text = "艾琳"
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+horizontal_alignment = 1
+
+
+[node name="Meta" type="Label" parent="Modal/PersonWindow"]
+offset_left = 28.0
+offset_top = 600.0
+offset_right = 328.0
+offset_bottom = 626.0
+mouse_filter = 2
+text = "人类 · 治愈师 · Lv.12"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+horizontal_alignment = 1
+
+
+[node name="PersonTab" type="Button" parent="Modal/PersonWindow"]
+offset_left = 350.0
+offset_top = 86.0
+offset_right = 580.0
+offset_bottom = 130.0
+text = "人物详情"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="GearTab" type="Button" parent="Modal/PersonWindow"]
+offset_left = 588.0
+offset_top = 86.0
+offset_right = 818.0
+offset_bottom = 130.0
+text = "装备"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="SkillTab" type="Button" parent="Modal/PersonWindow"]
+offset_left = 826.0
+offset_top = 86.0
+offset_right = 1056.0
+offset_bottom = 130.0
+text = "能力"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+
+[node name="PersonPage" type="Control" parent="Modal/PersonWindow"]
+offset_left = 350.0
+offset_top = 148.0
+offset_right = 1070.0
+offset_bottom = 618.0
+
+
+[node name="Heading" type="Label" parent="Modal/PersonWindow/PersonPage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 720.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "人物详情"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+
+[node name="Stats" type="Label" parent="Modal/PersonWindow/PersonPage"]
+offset_left = 0.0
+offset_top = 52.0
+offset_right = 720.0
+offset_bottom = 272.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+
+
+[node name="Bio" type="Label" parent="Modal/PersonWindow/PersonPage"]
+offset_left = 0.0
+offset_top = 286.0
+offset_right = 720.0
+offset_bottom = 426.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.44,0.38,0.28,1)
+
+
+[node name="GearPage" type="Control" parent="Modal/PersonWindow"]
+offset_left = 350.0
+offset_top = 148.0
+offset_right = 1070.0
+offset_bottom = 618.0
+visible = false
+
+
+[node name="Weapon" type="Panel" parent="Modal/PersonWindow/GearPage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 720.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 90.0
+
+
+[node name="Text" type="Label" parent="Modal/PersonWindow/GearPage/Weapon/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 34
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="SlotName" type="Label" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+text = "武器"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="ItemName" type="Label" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 534.0
+offset_bottom = 60.0
+mouse_filter = 2
+text = "— 空 —"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 104.0
+offset_top = 60.0
+offset_right = 534.0
+offset_bottom = 86.0
+mouse_filter = 2
+text = "点击 ▶ 装备"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Prev" type="Button" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 556.0
+offset_top = 24.0
+offset_right = 610.0
+offset_bottom = 76.0
+text = "◀"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Next" type="Button" parent="Modal/PersonWindow/GearPage/Weapon"]
+offset_left = 622.0
+offset_top = 24.0
+offset_right = 676.0
+offset_bottom = 76.0
+text = "▶"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Armor" type="Panel" parent="Modal/PersonWindow/GearPage"]
+offset_left = 0.0
+offset_top = 106.0
+offset_right = 720.0
+offset_bottom = 206.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 90.0
+
+
+[node name="Text" type="Label" parent="Modal/PersonWindow/GearPage/Armor/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 34
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="SlotName" type="Label" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+text = "武器"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="ItemName" type="Label" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 534.0
+offset_bottom = 60.0
+mouse_filter = 2
+text = "— 空 —"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 104.0
+offset_top = 60.0
+offset_right = 534.0
+offset_bottom = 86.0
+mouse_filter = 2
+text = "点击 ▶ 装备"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Prev" type="Button" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 556.0
+offset_top = 24.0
+offset_right = 610.0
+offset_bottom = 76.0
+text = "◀"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Next" type="Button" parent="Modal/PersonWindow/GearPage/Armor"]
+offset_left = 622.0
+offset_top = 24.0
+offset_right = 676.0
+offset_bottom = 76.0
+text = "▶"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Trinket1" type="Panel" parent="Modal/PersonWindow/GearPage"]
+offset_left = 0.0
+offset_top = 212.0
+offset_right = 720.0
+offset_bottom = 312.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 90.0
+
+
+[node name="Text" type="Label" parent="Modal/PersonWindow/GearPage/Trinket1/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 34
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="SlotName" type="Label" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+text = "武器"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="ItemName" type="Label" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 534.0
+offset_bottom = 60.0
+mouse_filter = 2
+text = "— 空 —"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 104.0
+offset_top = 60.0
+offset_right = 534.0
+offset_bottom = 86.0
+mouse_filter = 2
+text = "点击 ▶ 装备"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Prev" type="Button" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 556.0
+offset_top = 24.0
+offset_right = 610.0
+offset_bottom = 76.0
+text = "◀"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Next" type="Button" parent="Modal/PersonWindow/GearPage/Trinket1"]
+offset_left = 622.0
+offset_top = 24.0
+offset_right = 676.0
+offset_bottom = 76.0
+text = "▶"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Trinket2" type="Panel" parent="Modal/PersonWindow/GearPage"]
+offset_left = 0.0
+offset_top = 318.0
+offset_right = 720.0
+offset_bottom = 418.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Glyph" type="Panel" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 90.0
+
+
+[node name="Text" type="Label" parent="Modal/PersonWindow/GearPage/Trinket2/Glyph"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "武"
+theme_override_font_sizes/font_size = 34
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.98,0.91,0.72,1)
+horizontal_alignment = 1
+
+
+[node name="SlotName" type="Label" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+text = "武器"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="ItemName" type="Label" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 534.0
+offset_bottom = 60.0
+mouse_filter = 2
+text = "— 空 —"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+
+[node name="Attr" type="Label" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 104.0
+offset_top = 60.0
+offset_right = 534.0
+offset_bottom = 86.0
+mouse_filter = 2
+text = "点击 ▶ 装备"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Prev" type="Button" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 556.0
+offset_top = 24.0
+offset_right = 610.0
+offset_bottom = 76.0
+text = "◀"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Next" type="Button" parent="Modal/PersonWindow/GearPage/Trinket2"]
+offset_left = 622.0
+offset_top = 24.0
+offset_right = 676.0
+offset_bottom = 76.0
+text = "▶"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+
+
+[node name="Note" type="Label" parent="Modal/PersonWindow/GearPage"]
+offset_left = 0.0
+offset_top = 436.0
+offset_right = 720.0
+offset_bottom = 460.0
+mouse_filter = 2
+text = "行囊 0 件"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="SkillPage" type="Control" parent="Modal/PersonWindow"]
+offset_left = 350.0
+offset_top = 148.0
+offset_right = 1070.0
+offset_bottom = 618.0
+visible = false
+
+
+[node name="Heading" type="Label" parent="Modal/PersonWindow/SkillPage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 720.0
+offset_bottom = 40.0
+mouse_filter = 2
+text = "能力"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+
+[node name="Text" type="Label" parent="Modal/PersonWindow/SkillPage"]
+offset_left = 0.0
+offset_top = 52.0
+offset_right = 720.0
+offset_bottom = 432.0
+mouse_filter = 2
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+autowrap_mode = 2
+
+
+[node name="Action" type="Button" parent="Modal/PersonWindow"]
+offset_left = 350.0
+offset_top = 626.0
+offset_right = 670.0
+offset_bottom = 678.0
+text = "招募 · ◆ 100"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+
+
+[node name="RosterWindow" type="Panel" parent="Modal"]
+offset_left = 210.0
+offset_top = 168.0
+offset_right = 1390.0
+offset_bottom = 898.0
+visible = false
+theme_override_styles/panel = SubResource("paper")
+
+
+[node name="Title" type="Label" parent="Modal/RosterWindow"]
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 730.0
+offset_bottom = 58.0
+mouse_filter = 2
+text = "冒险者名册"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+
+
+[node name="Capacity" type="Label" parent="Modal/RosterWindow"]
+offset_left = 30.0
+offset_top = 58.0
+offset_right = 930.0
+offset_bottom = 84.0
+mouse_filter = 2
+text = "编制 0 / 4"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Close" type="Button" parent="Modal/RosterWindow"]
+offset_left = 1098.0
+offset_top = 24.0
+offset_right = 1151.0
+offset_bottom = 75.0
+text = "×"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 28
+
+
+[node name="Card0" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 96.0
+offset_right = 290.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card0"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card0"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card0"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card0"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card1" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 312.0
+offset_top = 96.0
+offset_right = 562.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card1"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card1"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card1"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card1"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card2" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 584.0
+offset_top = 96.0
+offset_right = 834.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card2"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card2"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card2"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card2"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card3" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 856.0
+offset_top = 96.0
+offset_right = 1106.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card3"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card3"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card3"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card3"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card4" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 248.0
+offset_right = 290.0
+offset_bottom = 388.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card4"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card4"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card4"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card4"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card5" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 312.0
+offset_top = 248.0
+offset_right = 562.0
+offset_bottom = 388.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card5"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card5"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card5"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card5"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card6" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 584.0
+offset_top = 248.0
+offset_right = 834.0
+offset_bottom = 388.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card6"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card6"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card6"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card6"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card7" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 856.0
+offset_top = 248.0
+offset_right = 1106.0
+offset_bottom = 388.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card7"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card7"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card7"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card7"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card8" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 400.0
+offset_right = 290.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card8"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card8"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card8"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card8"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card9" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 312.0
+offset_top = 400.0
+offset_right = 562.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card9"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card9"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card9"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card9"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card10" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 584.0
+offset_top = 400.0
+offset_right = 834.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card10"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card10"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card10"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card10"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card11" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 856.0
+offset_top = 400.0
+offset_right = 1106.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card11"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card11"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card11"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card11"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card12" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 552.0
+offset_right = 290.0
+offset_bottom = 692.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card12"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card12"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card12"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card12"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card13" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 312.0
+offset_top = 552.0
+offset_right = 562.0
+offset_bottom = 692.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card13"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card13"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card13"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card13"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card14" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 584.0
+offset_top = 552.0
+offset_right = 834.0
+offset_bottom = 692.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card14"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card14"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card14"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card14"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Card15" type="Panel" parent="Modal/RosterWindow"]
+offset_left = 856.0
+offset_top = 552.0
+offset_right = 1106.0
+offset_bottom = 692.0
+theme_override_styles/panel = SubResource("inset")
+
+
+[node name="Portrait" type="TextureRect" parent="Modal/RosterWindow/Card15"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 96.0
+texture = ExtResource("p0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+
+[node name="Name" type="Label" parent="Modal/RosterWindow/Card15"]
+offset_left = 104.0
+offset_top = 12.0
+offset_right = 244.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "冒险者"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+
+[node name="Level" type="Label" parent="Modal/RosterWindow/Card15"]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 68.0
+mouse_filter = 2
+text = "游侠 Lv.2"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="Power" type="Label" parent="Modal/RosterWindow/Card15"]
+offset_left = 104.0
+offset_top = 70.0
+offset_right = 244.0
+offset_bottom = 94.0
+mouse_filter = 2
+text = "战力 40"
+theme_override_font_sizes/font_size = 13
+vertical_alignment = 1
+
+
+[node name="Note" type="Label" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 700.0
+offset_right = 1120.0
+offset_bottom = 724.0
+mouse_filter = 2
+text = "点击卡片查看冒险者详情，装备与能力都在那里。"
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+
+
+[node name="EmptyTip" type="Label" parent="Modal/RosterWindow"]
+offset_left = 40.0
+offset_top = 300.0
+offset_right = 1120.0
+offset_bottom = 380.0
+mouse_filter = 2
+text = "名册空无一人。先去冒险者工会，在今日到访者中招募第一位伙伴。"
+theme_override_font_sizes/font_size = 21
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.48,0.4,0.3,1)
+horizontal_alignment = 1
+
